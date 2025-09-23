@@ -34,124 +34,13 @@
   }
   </script>
 
-  <!-- Fonts & preconnect -->
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
 
-  <style>
-    :root{
-      --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent:#ef6e4a; --glass: rgba(255,255,255,0.04);
-      --radius:14px; --maxw:1100px; --gap:20px; --ff: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%;}
-    body{
-      margin:0; font-family:var(--ff); background:linear-gradient(180deg,#071022 0%, #0c1220 100%); color:#e6eef6; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
-      line-height:1.45;
-    }
-    .container{max-width:var(--maxw); margin:32px auto; padding:24px;}
-
-    header{display:flex; align-items:center; justify-content:space-between; gap:16px;}
-    .brand{display:flex;align-items:center;gap:14px}
-    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#f9a66b);display:flex;align-items:center;justify-content:center;font-weight:800;color:#071022}
-    .brand h1{font-size:1.05rem;margin:0}
-    nav a{color:var(--muted);text-decoration:none;margin-left:12px;font-weight:600}
-    nav a:hover{color:#fff}
-
-    /* Hero */
-    .hero{display:grid;grid-template-columns:1fr 360px; gap:var(--gap);align-items:center;margin-top:18px}
-    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:20px;border-radius:var(--radius);backdrop-filter: blur(6px);}
-
-    .hero .intro h2{margin:0;font-size:1.6rem}
-    .intro p{color:var(--muted);margin-top:8px}
-    .cta-row{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
-    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
-    .btn-primary{background:linear-gradient(90deg,var(--accent),#ff9a5a);color:#071022}
-    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
-
-    .stats{display:flex;gap:12px;margin-top:18px}
-    .stat{background:var(--glass);padding:10px;border-radius:10px;text-align:center;min-width:88px}
-    .stat b{display:block;font-size:1.05rem}
-
-    /* Right column */
-    .profile{display:flex;flex-direction:column;gap:12px}
-    .profile .photo{height:240px;border-radius:12px;overflow:hidden;background:url('/assets/hero-running.jpg') center/cover no-repeat}
-    .profile .info{display:flex;gap:10px;align-items:center}
-    .contact{font-size:0.95rem;color:var(--muted)}
-
-    /* Sections */
-    section{margin-top:22px}
-    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
-    .services ul{list-style:none;padding:0;margin:0}
-    .services li{padding:10px 0;border-bottom:1px dashed rgba(255,255,255,0.03)}
-
-    /* Programs cards */
-    .programs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-    .program{background:transparent;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
-
-    /* Gallery */
-    .gallery {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-gap: 1rem;
-padding: 1rem;
-}
-.gallery img {
-width: 100%;
-height: 350px;
-object-fit: cover;
-object-position: center;
-border-radius: 12px;
-box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-transition: transform 0.3s ease;
-}
-.gallery img:hover {
-transform: scale(1.05);
-}
-
-
-/* Para imágenes verticales: aseguramos proporción */
-@media (min-width: 768px) {
-.gallery img {
-height: 420px;
-}
-}
-
-    /* Testimonials */
-    .testimonials{display:flex;gap:12px;overflow:auto;padding-bottom:6px}
-    .testimonial{min-width:260px;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.03))}
-
-    /* Contact form */
-    .contact-grid{display:grid;grid-template-columns:1fr 320px;gap:14px}
-    label{display:block;font-size:0.85rem;margin-bottom:6px;color:var(--muted)}
-    input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.05);background:transparent;color:inherit}
-    textarea{min-height:120px}
-
-    footer{margin-top:28px;padding:18px;text-align:center;color:var(--muted);font-size:0.9rem}
-
-    /* Floating WhatsApp */
-    .whatsapp{position:fixed;right:18px;bottom:18px;background:#25D366;border-radius:999px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,0.4);display:flex;align-items:center;gap:10px;color:#062017;text-decoration:none;font-weight:800}
-
-    /* Responsive */
-    @media (max-width:1000px){
-      .hero{grid-template-columns:1fr}
-      .grid-3{grid-template-columns:repeat(2,1fr)}
-      .gallery{grid-template-columns:repeat(3,1fr)}
-      .contact-grid{grid-template-columns:1fr}
-    }
-    @media (max-width:600px){
-      .grid-3{grid-template-columns:1fr}
-      .programs{grid-template-columns:1fr}
-      .gallery{grid-template-columns:repeat(2,1fr)}
-      nav{display:none}
-      .brand h1{font-size:0.95rem}
-    }
-
-    /* Simple entrance animation */
-    .reveal{opacity:0;transform:translateY(6px);animation:reveal .6s forwards}
-    @keyframes reveal{to{opacity:1;transform:none}}
-  </style>
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip" href="#content" style="position:absolute;left:-10000px;">Saltar al contenido</a>
@@ -174,6 +63,7 @@ height: 420px;
     </header>
 
     <main>
+      <!-- HERO -->
       <section class="hero">
         <div class="card intro reveal">
           <h2>Transformo corredores y equipos: técnica, fuerza y mentalidad.</h2>
@@ -195,7 +85,9 @@ height: 420px;
         </div>
 
         <aside class="card profile reveal">
-          <div class="photo" role="img" aria-label="Foto de Vanesa Terminiello"><img src="/foto.png" alt="" style="max-width: 100%; height: auto;"></div>
+          <div class="photo">
+            <img src="assets/foto.jpg" alt="Foto de Vanesa Terminiello">
+          </div>
           <div class="info">
             <div>
               <div style="font-weight:800">Vanesa Yamila Terminiello</div>
@@ -211,6 +103,7 @@ height: 420px;
         </aside>
       </section>
 
+      <!-- SOBRE MÍ -->
       <section id="about" class="card reveal">
         <h3>Sobre mí</h3>
         <p style="color:var(--muted)">Profesora Nacional de Educación Física (UNLP). Entrenadora Internacional de Atletismo (World Athletics) y Entrenadora Nacional de Paratletismo. Más de 15 años de experiencia en entrenamiento personalizado, clases grupales y preparación para competencias.</p>
@@ -224,6 +117,44 @@ height: 420px;
         </ol>
       </section>
 
+      <!-- HABILIDADES -->
+      <section id="habilidades" class="card reveal">
+        <h3>Habilidades</h3>
+        <div class="skills-grid">
+          <div class="skill">
+            <span>Conocimientos Técnicos Especializados</span>
+            <div class="bar"><div class="fill" style="--level:98%"></div></div>
+            <small>98%</small>
+          </div>
+          <div class="skill">
+            <span>Capacidad de Motivación</span>
+            <div class="bar"><div class="fill" style="--level:97%"></div></div>
+            <small>97%</small>
+          </div>
+          <div class="skill">
+            <span>Empatía y Escucha Activa</span>
+            <div class="bar"><div class="fill" style="--level:98%"></div></div>
+            <small>98%</small>
+          </div>
+          <div class="skill">
+            <span>Planificación y Organización</span>
+            <div class="bar"><div class="fill" style="--level:99%"></div></div>
+            <small>99%</small>
+          </div>
+          <div class="skill">
+            <span>Adaptabilidad</span>
+            <div class="bar"><div class="fill" style="--level:99%"></div></div>
+            <small>99%</small>
+          </div>
+          <div class="skill">
+            <span>Actualización Continua</span>
+            <div class="bar"><div class="fill" style="--level:98%"></div></div>
+            <small>98%</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICIOS -->
       <section id="services" class="card services reveal">
         <h3>Servicios</h3>
         <div class="grid-3">
@@ -254,6 +185,7 @@ height: 420px;
         </div>
       </section>
 
+      <!-- PROGRAMAS -->
       <section id="programs" class="card reveal">
         <h3>Programas destacados</h3>
         <div class="programs">
@@ -272,16 +204,17 @@ height: 420px;
         </div>
       </section>
 
+      <!-- GALERÍA -->
       <section class="card reveal">
         <h3>Galería</h3>
         <div class="gallery" aria-hidden="false">
-          <!-- reemplazar con imágenes reales -->
-          <img loading="lazy" src="/fuerza.jpeg" alt="Entrenamiento en pista">
-          <img loading="lazy" src="/pista.jpg" alt="Clase grupal de fuerza">
-          <img loading="lazy" src="/competencia.jpeg" alt="Sesión de seguimiento 1 a 1">
+          <img loading="lazy" src="assets/pista.jpg" alt="Entrenamiento en pista">
+          <img loading="lazy" src="assets/fuerza.jpeg" alt="Clase grupal de fuerza">
+          <img loading="lazy" src="assets/competencia.jpeg" alt="Sesión de seguimiento 1 a 1">
         </div>
       </section>
 
+      <!-- TESTIMONIOS -->
       <section class="card reveal">
         <h3>Testimonios</h3>
         <div class="testimonials">
@@ -300,6 +233,7 @@ height: 420px;
         </div>
       </section>
 
+      <!-- CONTACTO -->
       <section id="contact" class="card reveal">
         <h3>Contacto</h3>
         <div class="contact-grid">
@@ -333,7 +267,6 @@ height: 420px;
           </aside>
         </div>
       </section>
-
     </main>
 
     <footer>
@@ -341,31 +274,10 @@ height: 420px;
     </footer>
   </div>
 
-  <!-- Floating WhatsApp quick action -->
-  <a class="whatsapp" href="https://wa.me/542214200879?text=Hola%20Vanesa%20!%20Quisiera%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">💬 WhatsApp</a>
+  <!-- WhatsApp Floating -->
+  <a class="whatsapp" href="https://wa.me/542214200879?text=Hola%20Yami%20!%20Quisiera%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">💬 WhatsApp</a>
 
-  <script>
-    // Small JS: progressive enhancement, form handler & simple GA-like event stubs
-    function handleForm(e){
-      e.preventDefault();
-      const name = document.getElementById('name').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const msg = document.getElementById('message').value.trim();
-      if(!name||!email||!msg){alert('Completa todos los campos.');return}
-      // create mailto as fallback to serverless forms
-      const subject = encodeURIComponent('Contacto desde web — ' + name);
-      const body = encodeURIComponent(msg + '\n\nContacto: ' + name + ' - ' + email);
-      window.location.href = 'mailto:yamilaterminiello@gmail.com?subject='+subject+'&body='+body;
-    }
-
-    // Reveal on scroll
-    document.addEventListener('DOMContentLoaded', ()=>{
-      const els = document.querySelectorAll('.reveal');
-      const io = new IntersectionObserver((entries)=>{
-        entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
-      },{threshold:0.08});
-      els.forEach(el=>io.observe(el));
-    });
-  </script>
+  <!-- JS -->
+  <script src="js/script.js"></script>
 </body>
 </html>
